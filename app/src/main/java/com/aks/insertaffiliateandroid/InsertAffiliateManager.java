@@ -1311,6 +1311,9 @@ public class InsertAffiliateManager {
                 if (responseCode == HttpURLConnection.HTTP_NOT_FOUND) {
                     Log.e("InsertAffiliate TAG", "[Insert Affiliate] Deep link not found. The short code '" + shortCode + "' may not exist for company '" + linkCompanyCode + "'. Not storing it.");
                     return;
+                } else if (responseCode == 429) {
+                    Log.w("InsertAffiliate TAG", "[Insert Affiliate] Rate limited. The short code '" + shortCode + "' was not stored.");
+                    return;
                 } else if (responseCode != HttpURLConnection.HTTP_OK) {
                     Log.e("InsertAffiliate TAG", "[Insert Affiliate] Error fetching deep link data: HTTP " + responseCode);
                     unverifiedReason = "The server could not confirm the short code";
