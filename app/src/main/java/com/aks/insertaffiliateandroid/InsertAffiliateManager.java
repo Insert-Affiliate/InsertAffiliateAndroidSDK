@@ -1271,6 +1271,12 @@ public class InsertAffiliateManager {
 
         // Validate company code matches initialized one
         if (companyCode != null && !urlCompanyCode.equalsIgnoreCase(companyCode)) {
+            String host = uri.getHost();
+            if (host == null || !host.contains("insertaffiliate.link")) {
+                // A custom domain link that isn't for this company (e.g. the app's own https links)
+                Log.w("InsertAffiliate TAG", "[Insert Affiliate] Custom domain link company code (" + urlCompanyCode + ") doesn't match initialized company code (" + companyCode + "), ignoring");
+                return;
+            }
             verboseLog("Warning: URL company code (" + urlCompanyCode + ") doesn't match initialized company code (" + companyCode + ")");
         }
 
