@@ -1244,6 +1244,7 @@ public class InsertAffiliateManager {
      *   - https://insertaffiliate.link/companyCode/shortCode
      *   - https://insertaffiliate.link/V1/companyCode/shortCode (legacy)
      *   - https://customdomain.com/companyCode/shortCode
+     * Links on other hosts are ignored unless the first path segment is the initialized company code.
      * @param activity The activity context
      * @param uri The App Link URI
      */
@@ -1274,7 +1275,7 @@ public class InsertAffiliateManager {
             String host = uri.getHost();
             if (host == null || !host.contains("insertaffiliate.link")) {
                 // A custom domain link that isn't for this company (e.g. the app's own https links)
-                Log.w("InsertAffiliate TAG", "[Insert Affiliate] Custom domain link company code (" + urlCompanyCode + ") doesn't match initialized company code (" + companyCode + "), ignoring");
+                Log.w("InsertAffiliate TAG", "[Insert Affiliate] Custom domain link on " + host + " has company code (" + urlCompanyCode + ") that doesn't match initialized company code (" + companyCode + "), ignoring");
                 return;
             }
             verboseLog("Warning: URL company code (" + urlCompanyCode + ") doesn't match initialized company code (" + companyCode + ")");
